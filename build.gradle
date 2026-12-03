@@ -1,5 +1,6 @@
 buildscript {
 	repositories {
+		maven { url = uri('https://jitpack.io') }
 		mavenCentral()
 		maven {
 			name 'forge'
@@ -7,7 +8,7 @@ buildscript {
 		}
 	}
 	dependencies {
-		classpath('com.anatawa12.forge:ForgeGradle:1.2-1.1.+') {
+		classpath('com.github.LuxinfineTeam.ForgeGradle-1_2:ForgeGradle:main-SNAPSHOT') {
 			changing = true
 		}
 	}
@@ -25,11 +26,12 @@ apply plugin: 'forge'
 
 version = "1.7.10-1.14.0"
 group= "com.gamerforea"
-archivesBaseName = "EventHelper"
+base {
+    archivesName = "EventHelper"
+}
 
-sourceCompatibility = targetCompatibility = '1.8'
 compileJava {
-	sourceCompatibility = targetCompatibility = '1.8'
+	options.release = 8
 }
 
 minecraft {
@@ -46,12 +48,12 @@ dependencies {
 }
 
 task devJar(type: Jar) {
-	classifier = 'dev'
+	archiveClassifier = 'dev'
 	from sourceSets.main.output
 }
 
 task sourcesJar(type: Jar) {
-	classifier = 'sources'
+	archiveClassifier = 'sources'
 	from sourceSets.main.allSource
 }
 
